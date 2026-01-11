@@ -1,0 +1,99 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    brn2brt_nots                                       :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: mazaid <marvin@42.fr>                      +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/09/25 20:44:14 by mazaid            #+#    #+#              #
+#    Updated: 2024/09/25 20:44:26 by mazaid           ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+1- dpkg -l | grep ssh				(to check if the ssh packages are installed)
+2- dpkg -l | grep ufw				(to check if the ufw packages are installed)
+3- dpkg -l | grep sudo				(to check if the sudo packages are installed)
+
+3- sudo systemctl status ssh			(to check the status of the SSH service)
+4- sudo systemctl status ufw			(to check the status of the ufw service)
+
+5- uname -a					(to check if it debian or rocky)
+
+6- getent group sudo				(to check if the user im logged in as is in the sudo group)
+7- getent group user42				(to check if the user im logged in as is in the user42 group)
+
+8- getent group users				(to check all the users that exists)
+   getent group					(to see all the groups existed in my system)
+
+9- sudo adduser <new_username>			(Create a new user for the evaluator)
+10- sudo groupadd <groupname>			(Create a new group named "evaluating")
+11- sudo usermod -aG <groupname> <username>	(Assign it to your new user (the evaluator's user))
+
+12- sudo chage -l username			(Check the password expire rules)
+13- nano /etc/login.defs			(open the file where password expire rules are)
+14- nano /etc/pam.d/common-password		(open the password rules file for root)
+//15- sudo nano /etc/security/pwquality.conf	(open the password rules file for other users)
+16- sudo visodu					(open the defults for sudo uses(to open the sodoers file))
+17- cat /var/log/sudo/sudo.log			(to see the content of the sudo.log)
+
+18- hostname					(to check the hostname)
+19- sudo hostnamectl hostname new-hostname	(to change the hostname)
+
+20- lsblk					(to see the partitions)
+
+21- sudo nano /etc/ssh/sshd_config		(to see the allowd ports and that the root cant use ssh conniction)
+
+22- sudo ufw status numbered			(to see all the active ports{with numbers to use them for deleting a port})
+sudo ufw allow port-id				(to allow a new port)				
+sudo ufw delete rule number			(to delete a port using its number)
+
+23- sudo crontab -e				(to open the crone tab)
+24- sudo nano /monitoring.sh			(to open the monitoring file where the script is)
+25- bash /monitoring.sh				(to print the output of the script on demand)
+//////////////////////////////////////////////////////////////////////////////////////////////
+1- how a virtual machine works:
+A virtual machine (VM) works by emulating physical hardware, allowing multiple operating systems to run on a single physical host. It uses a hypervisor to manage resources and allocate them to each VM, enabling isolation and efficient resource utilization.
+
+2- Differences between Rocky and Debian:
+A- Rocky :
+- Released and supported by redhat.
+- is more stable than Debian and supports enterprise applications.
+- It comes with many security in-built features that help protect from cyber-attacks.
+b- Debian :
+- Released and supported by the community
+- Debian has more software/packages available.
+- It comes with an easy installation package.
+
+3- what is the perpose of virtual machines:
+The purpose of virtual machines is to allow multiple operating systems to run on a single physical host, enabling efficient resource use, isolation for testing and development, and easier management of software environments.
+	
+4- what is the difference between abt and aptitude:
+apt is a simple command-line tool for package management, while aptitude offers a text-based interface with advanced dependency resolution and additional features for complex tasks.
+
+5- What is AppArmor:
+Linux security system that provides Mandatory Access Control (MAC) security. Allows the system admin to restrict the actions that processes can perform. It is included by default with Debian.
+
+6- Explain the advantages/ disadvantages of the implementation:
+Advantages:
+- Creates a bigger and more varied password, which should make it harder to guess for other humans
+Disadvatanges:
+it could be annoying to have to change the password each month.
+Easy to get wrong for the user(and easy to be forgotten).
+Easy to see what is missing for people trying to hack you. it will tell you if you are missing a digit. or special character for instance. And most people just use first letter as upper case and add a single digit to the end, so that narrows down the ammount of passwds
+
+7- Brief explanation of how the lvm works:
+
+Logical Volume Management (LVM) allows you to create, manage, and resize logical volumes (LVs) dynamically. Here’s a brief overview of how it works:
+
+Key Concepts
+Physical Volumes (PVs): These are the actual storage devices (like hard drives or partitions) that LVM uses. They are initialized with LVM.
+
+Volume Groups (VGs): VGs aggregate multiple PVs into a single pool of storage. You can think of it as a container for LVs.
+
+Logical Volumes (LVs): These are the virtual partitions that you create within a VG. LVs can be resized and managed more flexibly than traditional partitions.
+
+8- UFW (Uncomplicated Firewall): 
+You use it to configure which ports to allow connections to and which ports to close
+
+9- What is SSH?
+SSH or Secure Shell is an authentication mechanism between a client and a host. It uses encryption techniques so that all communication between clients and hosts is done in encrypted form.
